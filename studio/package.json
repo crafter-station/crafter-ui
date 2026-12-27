@@ -8,10 +8,13 @@
     "start": "next start",
     "sources": "bun scripts/collect-sources.ts",
     "test": "bun test lib",
-    "check": "biome check .",
-    "typecheck": "tsc --noEmit",
+    "check": "bun lint --no-script && bun fmt --no-script --check",
+    "typecheck": "bun check",
     "export": "bun run sources && bun scripts/export-library.ts",
-    "extract": "bun scripts/extract-library.ts"
+    "extract": "bun scripts/extract-library.ts",
+    "lint": "bun lint",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -37,7 +40,6 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.12",
     "@tailwindcss/postcss": "^4",
     "@types/bun": "^1.4.1",
     "@types/node": "^20",

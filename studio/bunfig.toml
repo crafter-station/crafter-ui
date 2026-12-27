@@ -1,0 +1,10 @@
+[fmt]
+printWidth = 80
+semi = true
+ignorePatterns = [
+  "lib/generated/**",
+  "evidence/**",
+  "next-env.d.ts",
+  "components/ui/**",
+  "**/*.md",
+]

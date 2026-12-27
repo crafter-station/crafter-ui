@@ -37,9 +37,11 @@ export async function writeBundle(
     try {
       await rmdir(destination);
     } catch (error) {
-      if (
-        !(error instanceof Error && "code" in error && error.code === "ENOENT")
-      )
+      if (!(
+        error instanceof Error &&
+        "code" in error &&
+        error.code === "ENOENT"
+      ))
         throw error;
     }
     await rename(staging, destination);
